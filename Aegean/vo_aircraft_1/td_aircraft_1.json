@@ -1,0 +1,377 @@
+{
+  "title": "aircraft_1",
+  "id": "urn:unimaas:aegean:product:aircraft_1",
+  "description": "Thing Description of the Digital Product Passport of Aegean aircraft aircraft_1 (Commercial Passenger Aircraft - single aisle)",
+  "base": "http://vo-aegean-aircraft-1:8091/aircraft-1",
+  "@context": [
+    "https://www.w3.org/2022/wot/td/v1.1"
+  ],
+  "securityDefinitions": {
+    "nosec_sc": {
+      "scheme": "nosec"
+    }
+  },
+  "security": "nosec_sc",
+  "properties": {
+    "product_model": {
+      "type": "object",
+      "description": "Fixed fields defined by the product model.",
+      "readOnly": true,
+      "properties": {
+        "modelName": {
+          "type": "string",
+          "description": "Aircraft model"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the aircraft"
+        },
+        "usePurpose": {
+          "type": "string",
+          "description": "Purpose"
+        },
+        "manufacturerName": {
+          "type": "string",
+          "description": "Aircraft OEM"
+        },
+        "manufacturerAddress": {
+          "type": "string",
+          "description": "OEM location"
+        },
+        "taricCode": {
+          "type": "string",
+          "description": "Classification"
+        },
+        "durabilityMinYears": {
+          "type": "number",
+          "description": "Minimum lifetime in years"
+        },
+        "durabilityMaxYears": {
+          "type": "number",
+          "description": "Maximum lifetime in years"
+        },
+        "repairability": {
+          "type": "string",
+          "description": "Maintenance score"
+        }
+      },
+      "default": {
+        "modelName": "Commercial Passenger Aircraft - single aisle",
+        "description": "Commercial aircraft for short/medium haul",
+        "usePurpose": "Passenger air transport",
+        "manufacturerName": "Restricted",
+        "manufacturerAddress": "Restricted",
+        "taricCode": "N/A",
+        "durabilityMinYears": 25,
+        "durabilityMaxYears": 30,
+        "repairability": "Internal maintenance score"
+      }
+    },
+    "registered_values": {
+      "type": "object",
+      "description": "Dynamic fields set at registration.",
+      "observable": true,
+      "properties": {
+        "partNumber": {
+          "type": "string",
+          "description": "Aircraft identifier (aircraftID in the fleet VO)"
+        },
+        "manufacturingDate": {
+          "type": "string",
+          "description": "Entry into service",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      },
+      "default": {
+        "partNumber": "aircraft_1",
+        "manufacturingDate": "2020-01-01"
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "description": "Fields updated during the aircraft life.",
+      "observable": true,
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "Aircraft lifecycle status",
+          "enum": [
+            "in-use",
+            "maintenance",
+            "retired"
+          ]
+        },
+        "numberOfUses": {
+          "type": "integer",
+          "description": "Flights performed",
+          "minimum": 0
+        },
+        "condition": {
+          "type": "string",
+          "description": "Aircraft condition"
+        },
+        "currentLocation": {
+          "type": "string",
+          "description": "Current airport/facility"
+        },
+        "lastMaintenanceDate": {
+          "type": "string",
+          "description": "Last maintenance date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      },
+      "default": {
+        "status": "in-use",
+        "numberOfUses": 0,
+        "condition": "good",
+        "currentLocation": "ATH Airport",
+        "lastMaintenanceDate": null
+      }
+    },
+    "aircraft_attributes": {
+      "type": "object",
+      "description": "Aircraft-specific attributes.",
+      "observable": true,
+      "properties": {
+        "maintenanceProgramReference": {
+          "type": "string",
+          "description": "Maintenance program ID (alphanumeric)"
+        },
+        "averageCheckInterval": {
+          "type": "number",
+          "description": "Maintenance interval (flight hours / cycles / days)"
+        }
+      },
+      "default": {
+        "maintenanceProgramReference": null,
+        "averageCheckInterval": null
+      }
+    },
+    "digital_documentation": {
+      "type": "object",
+      "description": "Digital documentation fields.",
+      "observable": true,
+      "properties": {
+        "maintenanceInstructionsURL": {
+          "type": "string",
+          "description": "Maintenance documentation"
+        },
+        "endOfLifeInstructionsURL": {
+          "type": "string",
+          "description": "EOL documentation"
+        },
+        "technicalDocumentationURL": {
+          "type": "string",
+          "description": "Technical docs"
+        },
+        "certificatesURL": {
+          "type": "string",
+          "description": "Certifications"
+        },
+        "userManualURL": {
+          "type": "string",
+          "description": "Manuals"
+        },
+        "documentOwner": {
+          "type": "string",
+          "description": "Owner of documents"
+        },
+        "confidentialityLevel": {
+          "type": "string",
+          "description": "Access level"
+        }
+      },
+      "default": {
+        "maintenanceInstructionsURL": "Restricted internal portal",
+        "endOfLifeInstructionsURL": "Restricted",
+        "technicalDocumentationURL": "Restricted",
+        "certificatesURL": "Restricted",
+        "userManualURL": "Restricted",
+        "documentOwner": "Aircraft OEM / Airline Operator",
+        "confidentialityLevel": "restricted"
+      }
+    },
+    "compliance_safety": {
+      "type": "object",
+      "description": "Compliance and safety fields.",
+      "observable": true,
+      "properties": {
+        "documentIssueDate": {
+          "type": "string",
+          "description": "Issue date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "revisionNumber": {
+          "type": "number",
+          "description": "Document version"
+        },
+        "paperSafetyInfo": {
+          "type": "boolean",
+          "description": "Paper documentation"
+        }
+      },
+      "default": {
+        "documentIssueDate": "2026-01-01",
+        "revisionNumber": 1,
+        "paperSafetyInfo": true
+      }
+    },
+    "operators_facilities": {
+      "type": "object",
+      "description": "Operators and facilities.",
+      "observable": true,
+      "properties": {
+        "manufacturerId": {
+          "type": "string",
+          "description": "OEM identifier"
+        },
+        "operatorName": {
+          "type": "string",
+          "description": "Airline operator"
+        },
+        "facilityIds": {
+          "type": "string",
+          "description": "Maintenance facilities"
+        },
+        "facilityType": {
+          "type": "string",
+          "description": "Facility type"
+        }
+      },
+      "default": {
+        "manufacturerId": "Restricted",
+        "operatorName": "AEGEAN Airlines",
+        "facilityIds": "Internal IDs",
+        "facilityType": "service / maintenance"
+      }
+    }
+  },
+  "actions": {
+    "getProductInfo": {
+      "description": "Retrieves all available information about the aircraft",
+      "output": {
+        "type": "object"
+      }
+    },
+    "updateLocation": {
+      "description": "Updates the current airport/facility of the aircraft",
+      "input": {
+        "type": "object",
+        "properties": {
+          "newLocation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "newLocation"
+        ]
+      }
+    },
+    "updateStatus": {
+      "description": "Updates the lifecycle status of the aircraft",
+      "input": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "in-use",
+              "maintenance",
+              "retired"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      }
+    },
+    "updateCondition": {
+      "description": "Updates the condition of the aircraft",
+      "input": {
+        "type": "object",
+        "properties": {
+          "condition": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "condition"
+        ]
+      }
+    },
+    "updateNumberOfUses": {
+      "description": "Updates the number of flights performed by the aircraft",
+      "input": {
+        "type": "object",
+        "properties": {
+          "numberOfUses": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "numberOfUses"
+        ]
+      }
+    },
+    "performMaintenance": {
+      "description": "Records a maintenance task of the aircraft and sets lastMaintenanceDate (date defaults to today)",
+      "input": {
+        "type": "object",
+        "properties": {
+          "taskID": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "taskID"
+        ]
+      }
+    }
+  },
+  "events": {
+    "locationUpdated": {
+      "description": "Current location updated",
+      "data": {
+        "type": "string"
+      }
+    },
+    "statusUpdated": {
+      "description": "Lifecycle status updated",
+      "data": {
+        "type": "string"
+      }
+    },
+    "conditionUpdated": {
+      "description": "Condition updated",
+      "data": {
+        "type": "string"
+      }
+    },
+    "numberOfUsesUpdated": {
+      "description": "Number of flights performed updated",
+      "data": {
+        "type": "integer"
+      }
+    },
+    "maintenancePerformed": {
+      "description": "A maintenance task of the aircraft was performed",
+      "data": {
+        "type": "object",
+        "properties": {
+          "taskID": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

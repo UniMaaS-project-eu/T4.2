@@ -1,0 +1,30 @@
+# Aegean pilot: DPP VO of aircraft_1.
+# Start the Kafka instance in ./kafka first: it creates the aegean-kafka-net network.
+services:
+  vo-aegean-aircraft-1-internal:
+    image: nepheleproject/vo-wot:0.18.15
+    container_name: vo-aegean-aircraft-1
+    ports:
+      - "8091:8091"
+      - "9103:9103"
+    networks:
+      - aegean-kafka-net
+    environment:
+      HOSTNAME: vo-aegean-aircraft-1
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9093
+      KAFKA_PUBLISHER_USERNAME: publisher
+      KAFKA_PUBLISHER_PASSWORD: ${KAFKA_PUBLISHER_PASSWORD}
+    command: >
+      sh -c "pip install kafka-python==2.2.15 &&
+            pip install aiohttp &&
+            exec vo-wot -f /config.yaml -t /td.json /app.py"
+    volumes:
+      - ./vo_aircraft_1/app_aircraft_1.py:/app.py:ro
+      - ./vo_aircraft_1/config.yaml:/config.yaml:ro
+      - ./vo_aircraft_1/td_aircraft_1.json:/td.json:ro
+    restart: unless-stopped
+
+networks:
+  aegean-kafka-net:
+    name: aegean-kafka-net
+    external: true

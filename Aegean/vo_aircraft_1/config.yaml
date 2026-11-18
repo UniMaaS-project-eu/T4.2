@@ -1,0 +1,21 @@
+name: aircraft_1
+type: VO
+resourceType:
+  specification: WoT
+  version: 1.1
+deploymentType: A
+catalogue: 9103
+bindingNB:
+  bindingModeNB: [H]
+  hostname: vo-aegean-aircraft-1
+  ports:
+    httpPort: 8091
+bindingSB:
+  bindingModeSB: [H]
+databaseConfig:
+  timeseriesDB:
+    influxDB: disabled
+  persistentDB:
+    SQLite: enabled
+periodicFunction:
+  check_bridge_health: 10000
