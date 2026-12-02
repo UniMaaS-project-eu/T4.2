@@ -2,7 +2,7 @@
 # Start the Kafka instance in ./kafka first: it creates the aegean-kafka-net network.
 services:
   vo-aegean-aircraft-1-internal:
-    image: nepheleproject/vo-wot:0.18.15
+    image: dockerhub.odins.es/unimaas/vo-wot:0.18.15
     container_name: vo-aegean-aircraft-1
     ports:
       - "8091:8091"

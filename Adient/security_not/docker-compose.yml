@@ -1,6 +1,6 @@
 services:
   device-magnum-internal:
-    image: nepheleproject/vo-wot:0.18.15
+    image: dockerhub.odins.es/unimaas/vo-wot:0.18.15
     container_name: device-magnum
     networks:
       - device
@@ -14,7 +14,7 @@ services:
     restart: unless-stopped
 
   device-europallet-internal:
-    image: nepheleproject/vo-wot:0.18.15
+    image: dockerhub.odins.es/unimaas/vo-wot:0.18.15
     container_name: device-europallet
     networks:
       - device
@@ -29,7 +29,7 @@ services:
 
   device-bcontainer-internal:
     # Runs on ports 8085 (HTTP binding) and 9097 (catalogue)
-    image: nepheleproject/vo-wot:0.18.15
+    image: dockerhub.odins.es/unimaas/vo-wot:0.18.15
     container_name: device-bcontainer
     networks:
       - device
@@ -43,7 +43,7 @@ services:
     restart: unless-stopped
 
   vo-magnum-internal:
-    image: nepheleproject/vo-wot:0.18.15
+    image: dockerhub.odins.es/unimaas/vo-wot:0.18.15
     container_name: vo-magnum
     ports:
       - "8095:8080"
@@ -69,7 +69,7 @@ services:
     restart: unless-stopped
 
   vo-europallet-internal:
-    image: nepheleproject/vo-wot:0.18.15
+    image: dockerhub.odins.es/unimaas/vo-wot:0.18.15
     container_name: vo-europallet
     networks:
       - edge
@@ -92,7 +92,7 @@ services:
     restart: unless-stopped
 
   vo-bcontainer-internal:
-    image: nepheleproject/vo-wot:0.18.15
+    image: dockerhub.odins.es/unimaas/vo-wot:0.18.15
     container_name: vo-bcontainer
     networks:
       - edge
@@ -115,7 +115,7 @@ services:
     restart: unless-stopped
 
   cvo-internal:
-    image: nepheleproject/vo-wot:0.18.15
+    image: dockerhub.odins.es/unimaas/vo-wot:0.18.15
     container_name: cvo
     networks:
       - edge
