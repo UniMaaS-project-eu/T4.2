@@ -1,0 +1,53 @@
+# Separate Kafka instance for the Aegean pilot (same setup as Adient-T4.2/kafka-tst).
+# Container names, host ports and network differ from Adient so both can run side by side.
+services:
+  kafka:
+    image: apache/kafka:4.2.0
+    container_name: anv-kafka
+    hostname: kafka
+    ports:
+      - "9194:9093"
+    env_file:
+      - .env
+    volumes:
+      - ./scripts:/scripts:ro
+    command: ["/bin/bash", "/scripts/start-kafka.sh"]
+    networks:
+      - anv-kafka-net
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: anv-kafka-ui
+    ports:
+      - "8190:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: "anv"
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: "kafka:9092"
+      KAFKA_CLUSTERS_0_PROPERTIES_SECURITY_PROTOCOL: "SASL_PLAINTEXT"
+      KAFKA_CLUSTERS_0_PROPERTIES_SASL_MECHANISM: "SCRAM-SHA-512"
+      KAFKA_CLUSTERS_0_PROPERTIES_SASL_JAAS_CONFIG: >-
+            org.apache.kafka.common.security.scram.ScramLoginModule required
+            username="consumer"
+            password="${KAFKA_CONSUMER_PASSWORD}";
+    depends_on:
+      - kafka
+    networks:
+      - anv-kafka-net
+
+  kafka-acl-init:
+    image: apache/kafka:4.2.0
+    container_name: anv-kafka-init
+    depends_on:
+      - kafka
+    env_file:
+      - .env
+    volumes:
+      - ./scripts:/scripts:ro
+    command: ["/bin/bash", "/scripts/init-acls.sh"]
+    networks:
+      - aegean-kafka-net
+
+networks:
+  anv-kafka-net:
+    name: anv-kafka-net
+    driver: bridge

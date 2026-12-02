@@ -1,0 +1,77 @@
+services:
+  vo-stairs:
+      image: dockerhub.odins.es/unimaas/vo-wot:0.18.15
+      container_name: vo-stairs
+      ports:
+        - "8095:8080"
+        - "9090:9090"
+      networks:
+        - anv-kafka-net
+      environment:
+        HOSTNAME: vo-stairs
+        KAFKA_BOOTSTRAP_SERVERS: kafka:9093
+        KAFKA_PUBLISHER_USERNAME: publisher
+        KAFKA_PUBLISHER_PASSWORD: client-secret
+      command: >
+        sh -c "pip install kafka-python==2.2.15 &&
+              pip install aiohttp &&
+              exec vo-wot -f /config.yaml -t /td.json /app.py"
+      volumes:
+        - ./vo_stairs/app_stairs.py:/app.py
+        - ./vo_stairs/stairs_config.yaml:/config.yaml
+        - ./vo_stairs/td_stairs.json:/td.json
+      restart: unless-stopped
+
+
+  vo-foundation:
+      image: dockerhub.odins.es/unimaas/vo-wot:0.18.15
+      container_name: vo-foundation
+      ports:
+        - "8096:8080"
+        - "9091:9090"
+      networks:
+        - anv-kafka-net
+      environment:
+        HOSTNAME: vo-foundation
+        KAFKA_BOOTSTRAP_SERVERS: kafka:9093
+        KAFKA_PUBLISHER_USERNAME: publisher
+        KAFKA_PUBLISHER_PASSWORD: client-secret
+      command: >
+        sh -c "pip install kafka-python==2.2.15 &&
+              pip install aiohttp &&
+              exec vo-wot -f /config.yaml -t /td.json /app.py"
+      volumes:
+        - ./vo_foundation/app_foundation.py:/app.py
+        - ./vo_foundation/foundation_config.yaml:/config.yaml
+        - ./vo_foundation/td_foundation.json:/td.json
+      restart: unless-stopped
+
+      
+  vo-parkour:
+      image: dockerhub.odins.es/unimaas/vo-wot:0.18.15
+      container_name: vo-parkour
+      ports:
+        - "8097:8080"
+        - "9092:9090"
+      networks:
+        - anv-kafka-net
+      environment:
+        HOSTNAME: vo-parkour
+        KAFKA_BOOTSTRAP_SERVERS: kafka:9093
+        KAFKA_PUBLISHER_USERNAME: publisher
+        KAFKA_PUBLISHER_PASSWORD: client-secret
+      command: >
+        sh -c "pip install kafka-python==2.2.15 &&
+              pip install aiohttp &&
+              exec vo-wot -f /config.yaml -t /td.json /app.py"
+      volumes:
+        - ./vo_parkour/app_parkour.py:/app.py
+        - ./vo_parkour/parkour_config.yaml:/config.yaml
+        - ./vo_parkour/td_parkour.json:/td.json
+      restart: unless-stopped
+
+
+networks:
+  anv-kafka-net:
+    name: anv-kafka-net
+    external: true

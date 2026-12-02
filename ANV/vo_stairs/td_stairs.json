@@ -1,0 +1,229 @@
+{
+    "title": "Precast Technical Stairs",
+    "id": "urn:ngsi-ld:Product:ANV-STAIRS-01",
+    "description": "Thing Description of Precast Technical Stairs",
+    "support": "git://github.com/eclipse/thingweb.node-wot.git",
+    "@context": [
+        "https://www.w3.org/2019/wot/td/v1"
+    ],
+    "securityDefinitions": {
+        "bearer_sc": {
+            "scheme": "bearer"
+        }
+    },
+    "security": "bearer_sc",
+
+    "properties": {
+        "product_model": {
+            "type": "object",
+            "description": "Properties defined by the product model.",
+            "readOnly": true,
+            "properties": {
+                "modelName": {
+                    "type": "string",
+                    "description": "Name of the product model",
+                    "value": "Precast Technical Stairs"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Short description of the product",
+                    "value": "Precast vertical communication element"
+                },
+                "usePurpose": {
+                    "type": "string",
+                    "description": "Use purpose of the product",
+                    "value": "Reduce construction time"
+                },
+                "manufacturerName": {
+                    "type": "string",
+                    "description": "Manufacturer name",
+                    "value": "ANV / PIAP"
+                },
+                "material": {
+                    "type": "string",
+                    "description": "Main material",
+                    "value": "3D printed concrete"
+                },
+                "durabilityMinYears": {
+                    "type": "number",
+                    "description": "Minimum durability of the product in years",
+                    "value": 50
+                },
+                "durabilityMaxYears": {
+                    "type": "number",
+                    "description": "Maximum durability of the product in years",
+                    "value": 75
+                },
+                "repairability": {
+                    "type": "number",
+                    "description": "Repairability score",
+                    "value": 3
+                }
+            }
+        },
+        "registered_values": {
+            "type": "object",
+            "description": "Properties defined by the registration.",
+            "properties": {
+                "partNumber": {
+                    "type": "string",
+                    "description": "Product identifier",
+                    "value": "ANV-STAIRS-01"
+                },
+                "manufacturingDate": {
+                    "type": "string",
+                    "description": "Manufacturing date of the product",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "value": "2026-01-01"
+                },
+                "dimensions": {
+                    "type": "string",
+                    "description": "Product size",
+                    "value": "2.1 x 0.35 x 0.8 m"
+            
+                },
+                "totalCost": {
+                    "type": "number",
+                    "description": "Total production cost",
+                    "unit": "EUR",
+                    "value": 1157.0,
+                    "minimum": 0
+                },
+                "manufacturingCarbonFootprint": {
+                    "type": "number",
+                    "description": "Carbon footprint during manufacturing",
+                    "unit": "kg CO2e",
+                    "value": 167.1,
+                    "minimum": 0
+                }
+            }
+        },
+        "lifecycle": {
+            "type": "object",
+            "description": "Properties updated during product life.",
+            "observable": true,
+            "properties": {
+                "status": {
+                    "type": "string",
+                    "description": "Lifecycle stage",
+                    "observable": true,
+                    "default": "manufactured",
+                    "enum": ["designed", "manufactured", "installed", "in_use", "maintenance", "retired", "recycled"]
+                },
+                "condition": {
+                    "type": "string",
+                    "description": "Product condition",
+                    "observable": true,
+                    "default": "new",
+                    "enum": ["new", "good", "worn", "damaged"]
+                },
+                "currentLocation": {
+                    "type": "string",
+                    "description": "Current location",
+                    "observable": true,
+                    "default": "construction_site"
+                },
+                "lifecycleCarbonFootprint": {
+                    "type": "number",
+                    "description": "Total carbon footprint accumulated during lifecycle",
+                    "observable": true,
+                    "default": 167.1,
+                    "unit": "kg CO2e"
+                }
+            }
+        }
+    },
+    "actions": {
+        "getProductInfo": {
+            "description": "Retrieves all available information about the product",
+            "output": {
+                "type": "object",
+                "properties": {
+                    "product_model": { "type": "object" },
+                    "registered_values": { "type": "object" },
+                    "lifecycle": { "type": "object" }
+                }
+            }
+        },
+        "updateStatus": {
+            "description": "Action to update the lifecycle status of the product",
+            "input": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string",
+                        "enum": ["designed", "manufactured", "installed", "in_use", "maintenance", "retired", "recycled"]
+                    }
+                },
+                "required": ["status"]
+            }
+        },
+        "updateCondition": {
+            "description": "Action to update the physical condition of the product",
+            "input": {
+                "type": "object",
+                "properties": {
+                    "condition": {
+                        "type": "string",
+                        "enum": ["new", "good", "worn", "damaged"]
+                    }
+                },
+                "required": ["condition"]
+            }
+        },
+        "updateLocation": {
+            "description": "Action to update the current location of the product",
+            "input": {
+                "type": "object",
+                "properties": {
+                    "newLocation": {
+                        "type": "string"
+                    }
+                },
+                "required": ["newLocation"]
+            }
+        },
+        "updateLifecycleCarbonFootprint": {
+            "description": "Action to update the lifecycle carbon footprint of the product",
+            "input": {
+                "type": "object",
+                "properties": {
+                    "lifecycleCarbonFootprint": {
+                        "type": "number",
+                        "unit": "kg CO2e"
+                    }
+                },
+                "required": ["lifecycleCarbonFootprint"]
+            }
+        }
+    },
+    "events": {
+        "locationUpdated": {
+            "description": "Location updated",
+            "data": {
+                "type": "string"
+            }
+        },
+        "conditionUpdated": {
+            "description": "Condition update",
+            "data": {
+                "type": "string",
+                "enum": ["new", "good", "worn", "damaged", "repaired"]
+            }
+        },
+        "statusUpdated": {
+            "description": "Status update",
+            "data": {
+                "type": "string",
+                "enum": ["manufactured", "in_use", "maintenance", "repaired", "retired", "recycled"]
+            }
+        },
+        "lifecycleCarbonFootprintUpdated": {
+            "description": "Lifecycle carbon footprint update from the device",
+            "data": {
+                "type": "number",
+                "unit": "kg CO2e"
+            }
+        }
+    }
+}
