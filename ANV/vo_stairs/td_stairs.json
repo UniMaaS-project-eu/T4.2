@@ -79,7 +79,7 @@
                 "dimensions": {
                     "type": "string",
                     "description": "Product size",
-                    "value": "2.1 x 0.35 x 0.8 m"
+                    "value": "2.1x0.35x0.8 m"
             
                 },
                 "totalCost": {
@@ -92,7 +92,7 @@
                 "manufacturingCarbonFootprint": {
                     "type": "number",
                     "description": "Carbon footprint during manufacturing",
-                    "unit": "kg CO2e",
+                    "unit": "kgCO2",
                     "value": 167.1,
                     "minimum": 0
                 }
@@ -128,7 +128,7 @@
                     "description": "Total carbon footprint accumulated during lifecycle",
                     "observable": true,
                     "default": 167.1,
-                    "unit": "kg CO2e"
+                    "unit": "kgCO2"
                 }
             }
         }
@@ -190,7 +190,7 @@
                 "properties": {
                     "lifecycleCarbonFootprint": {
                         "type": "number",
-                        "unit": "kg CO2e"
+                        "unit": "kgCO2"
                     }
                 },
                 "required": ["lifecycleCarbonFootprint"]
@@ -208,21 +208,21 @@
             "description": "Condition update",
             "data": {
                 "type": "string",
-                "enum": ["new", "good", "worn", "damaged", "repaired"]
+                "enum": ["new", "good", "worn", "damaged"]
             }
         },
         "statusUpdated": {
             "description": "Status update",
             "data": {
                 "type": "string",
-                "enum": ["manufactured", "in_use", "maintenance", "repaired", "retired", "recycled"]
+                "enum": ["designed", "manufactured", "installed", "in_use", "maintenance", "retired", "recycled"]
             }
         },
         "lifecycleCarbonFootprintUpdated": {
             "description": "Lifecycle carbon footprint update from the device",
             "data": {
                 "type": "number",
-                "unit": "kg CO2e"
+                "unit": "kgCO2"
             }
         }
     }

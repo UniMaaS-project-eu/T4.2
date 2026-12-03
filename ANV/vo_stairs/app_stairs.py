@@ -27,7 +27,7 @@ product_model_init = {
 registered_values_init = {
     "partNumber": "ANV-STAIRS-01",
     "manufacturingDate": "2026-01-01",
-    "dimensions": "2.1 x 0.35 x 0.8 m",
+    "dimensions": "2.1x0.35x0.8 m",
     "totalCost": 1157.0,
     "manufacturingCarbonFootprint": 167.1
 }
@@ -45,7 +45,6 @@ VALID_STATUSES = {
     "installed",
     "in_use",
     "maintenance",
-    "repaired",
     "retired",
     "recycled"
 }
@@ -54,8 +53,7 @@ VALID_CONDITIONS = {
     "new",
     "good",
     "worn",
-    "damaged",
-    "repaired"
+    "damaged"
 }
 
 # Base URL for bridge communication
@@ -213,87 +211,6 @@ async def updateLifecycleCarbonFootprint_handler(params):
     return {
         "result": True,
         "message": f"lifecycleCarbonFootprint updated to {new_lifecycle_carbon_footprint}"
-    }
-
-async def updateInstallationDate_handler(params):
-    installation_date = params["input"].get("installationDate")
-    if not installation_date:
-        return {
-            "result": False,
-            "message": "Missing installationDate in input"
-        }
-
-    current = await exposed_thing.read_property("lifecycle")
-    current["installationDate"] = installation_date
-    await exposed_thing.write_property("lifecycle", current)
-    LOGGER.info("Updated installationDate: %s", installation_date)
-    exposed_thing.emit_event("installationDateUpdated", installation_date)
-
-    return {
-        "result": True,
-        "message": f"installationDate updated to {installation_date}"
-    }
-
-async def updateLastMaintenanceDate_handler(params):
-    last_maintenance_date = params["input"].get("lastMaintenanceDate")
-    if not last_maintenance_date:
-        return {
-            "result": False,
-            "message": "Missing lastMaintenanceDate in input"
-        }
-
-    current = await exposed_thing.read_property("lifecycle")
-    current["lastMaintenanceDate"] = last_maintenance_date
-    await exposed_thing.write_property("lifecycle", current)
-    LOGGER.info("Updated lastMaintenanceDate: %s", last_maintenance_date)
-    exposed_thing.emit_event("lastMaintenanceDateUpdated", last_maintenance_date)
-
-    return {
-        "result": True,
-        "message": f"lastMaintenanceDate updated to {last_maintenance_date}"
-    }
-
-async def updateEndOfLifeStatus_handler(params):
-    end_of_life_status = params["input"].get("endOfLifeStatus")
-    if not end_of_life_status:
-        return {
-            "result": False,
-            "message": "Missing endOfLifeStatus in input"
-        }
-    if end_of_life_status not in VALID_END_OF_LIFE_STATUSES:
-        return {
-            "result": False,
-            "message": f"Invalid endOfLifeStatus '{end_of_life_status}'. Allowed values are: {sorted(VALID_END_OF_LIFE_STATUSES)}"
-        }
-
-    current = await exposed_thing.read_property("lifecycle")
-    current["endOfLifeStatus"] = end_of_life_status
-    await exposed_thing.write_property("lifecycle", current)
-    LOGGER.info("Updated endOfLifeStatus: %s", end_of_life_status)
-    exposed_thing.emit_event("endOfLifeStatusUpdated", end_of_life_status)
-
-    return {
-        "result": True,
-        "message": f"endOfLifeStatus updated to {end_of_life_status}"
-    }
-
-async def updateConfidentialityLevel_handler(params):
-    confidentiality_level = params["input"].get("confidentialityLevel")
-    if not confidentiality_level:
-        return {
-            "result": False,
-            "message": "Missing confidentialityLevel in input"
-        }
-
-    current = await exposed_thing.read_property("lifecycle")
-    current["confidentialityLevel"] = confidentiality_level
-    await exposed_thing.write_property("lifecycle", current)
-    LOGGER.info("Updated confidentialityLevel: %s", confidentiality_level)
-    exposed_thing.emit_event("confidentialityLevelUpdated", confidentiality_level)
-
-    return {
-        "result": True,
-        "message": f"confidentialityLevel updated to {confidentiality_level}"
     }
 
 # Helper functions for bridge communication

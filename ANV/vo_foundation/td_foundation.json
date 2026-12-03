@@ -192,19 +192,6 @@
                 "required": ["newLocation"]
             }
         },
-        "updateLifecycleCarbonFootprint": {
-            "description": "Action to update the lifecycle carbon footprint of the product",
-            "input": {
-                "type": "object",
-                "properties": {
-                    "lifecycleCarbonFootprint": {
-                        "type": "number",
-                        "unit": "kg CO2e"
-                    }
-                },
-                "required": ["lifecycleCarbonFootprint"]
-            }
-        },
         "updateInstallationDate": {
             "description": "Action to update the installation date of the product",
             "input": {
@@ -276,7 +263,7 @@
             "description": "Status update",
             "data": {
                 "type": "string",
-                "enum": ["manufactured", "in_use", "maintenance", "repaired", "retired", "recycled"]
+                "enum": ["designed", "manufactured", "installed", "in_use", "maintenance", "repaired", "retired", "recycled"]
             }
         },
         "installationDateUpdated": {

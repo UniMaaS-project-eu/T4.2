@@ -27,7 +27,7 @@
                 "description": {
                     "type": "string",
                     "description": "Short description of the product",
-                    "value": "Durable outdoor training facilitie for free running, vaulting, climbing and balancing"
+                    "value": "Durable outdoor training facility for free running, vaulting, climbing and balancing"
                 },
                 "usePurpose": {
                     "type": "string",
@@ -268,7 +268,7 @@
             "description": "Status update",
             "data": {
                 "type": "string",
-                "enum": ["manufactured", "in_use", "maintenance", "repaired", "retired", "recycled"]
+                "enum": ["designed", "manufactured", "installed", "in_use", "maintenance", "repaired", "retired", "recycled"]
             }
         },
         "installationDateUpdated": {

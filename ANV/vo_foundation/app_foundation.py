@@ -22,7 +22,7 @@ product_model_init = {
     "durabilityMaxYears": 75,
     "repairability": 3,
     "material": "Reinforced concrete",
-    "conformityStandards": ["EN 196-1, EN 13412, ASTM C109, ASTM C469, ASTM C348"],
+    "conformityStandards": "EN 196-1, EN 13412, ASTM C109, ASTM C469, ASTM C348",
 }
 
 registered_values_init = {
@@ -205,6 +205,94 @@ async def updateCondition_handler(params):
     return {
         "result": True,
         "message": f"Condition updated to {new_condition}"
+    }
+
+async def updateInstallationDate_handler(params):
+    installation_date = params["input"].get("installationDate")
+    if not installation_date:
+        return {
+            "result": False,
+            "message": "Missing installationDate in input"
+        }
+
+    current = await exposed_thing.read_property("lifecycle")
+    current["installationDate"] = installation_date
+    await exposed_thing.write_property("lifecycle", current)
+    LOGGER.info("Updated installationDate: %s", installation_date)
+    exposed_thing.emit_event("installationDateUpdated", installation_date)
+
+    return {
+        "result": True,
+        "message": f"installationDate updated to {installation_date}"
+    }
+
+async def updateLastMaintenanceDate_handler(params):
+    last_maintenance_date = params["input"].get("lastMaintenanceDate")
+    if not last_maintenance_date:
+        return {
+            "result": False,
+            "message": "Missing lastMaintenanceDate in input"
+        }
+
+    current = await exposed_thing.read_property("lifecycle")
+    current["lastMaintenanceDate"] = last_maintenance_date
+    await exposed_thing.write_property("lifecycle", current)
+    LOGGER.info("Updated lastMaintenanceDate: %s", last_maintenance_date)
+    exposed_thing.emit_event("lastMaintenanceDateUpdated", last_maintenance_date)
+
+    return {
+        "result": True,
+        "message": f"lastMaintenanceDate updated to {last_maintenance_date}"
+    }
+
+async def updateEndOfLifeStatus_handler(params):
+    new_status = params["input"].get("endOfLifeStatus")
+    if not new_status:
+        return {
+            "result": False,
+            "message": "Missing endOfLifeStatus in input"
+        }
+
+    if new_status not in VALID_END_OF_LIFE_STATUSES:
+        return {
+            "result": False,
+            "message": f"Invalid endOfLifeStatus '{new_status}'. Allowed values are: {sorted(VALID_END_OF_LIFE_STATUSES)}"
+        }
+
+    current = await exposed_thing.read_property("lifecycle")
+    current["endOfLifeStatus"] = new_status
+    await exposed_thing.write_property("lifecycle", current)
+    LOGGER.info("Updated status: %s", new_status)
+    exposed_thing.emit_event("endOfLifeStatusUpdated", new_status)
+
+    return {
+        "result": True,
+        "message": f"endOfLifeStatus updated to {new_status}"
+    }
+
+async def updateConfidentialityLevel_handler(params):
+    confidentiality_level = params["input"].get("confidentialityLevel")
+    if not confidentiality_level:
+        return {
+            "result": False,
+            "message": "Missing confidentialityLevel in input"
+        }
+
+    if confidentiality_level not in VALID_CONFIDENTIALITY_LEVELS:
+        return {
+            "result": False,
+            "message": f"Invalid confidentialityLevel '{confidentiality_level}'. Allowed values are: {sorted(VALID_CONFIDENTIALITY_LEVELS)}"
+        }
+
+    current = await exposed_thing.read_property("lifecycle")
+    current["confidentialityLevel"] = confidentiality_level
+    await exposed_thing.write_property("lifecycle", current)
+    LOGGER.info("Updated confidentialityLevel: %s", confidentiality_level)
+    exposed_thing.emit_event("confidentialityLevelUpdated", confidentiality_level)
+
+    return {
+        "result": True,
+        "message": f"confidentialityLevel updated to {confidentiality_level}"
     }
 
 # Helper functions for bridge communication
